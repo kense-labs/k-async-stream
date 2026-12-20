@@ -1,4 +1,4 @@
-namespace core;
+namespace async_stream_core;
 import std;
 
 fn next_idx(idx: i64, cap: i64) -> i64 {

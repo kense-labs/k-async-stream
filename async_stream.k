@@ -1,6 +1,6 @@
 namespace async_stream;
 import std;
-import .internal.core;
+import .internal.async_stream_core;
 
 struct AsyncStream {
     cap:    i64     = 16,
@@ -23,7 +23,7 @@ fn push_item(st: AsyncStream&, val: i64) -> i64 {
         return 1;
     }
     st.items[st.tail] = val;
-    st.tail = core::next_idx(st.tail, st.cap);
+    st.tail = async_stream_core::next_idx(st.tail, st.cap);
     st.len += 1;
     return 0;
 }
@@ -38,7 +38,7 @@ fn next_item(st: AsyncStream&, out_val: i64&) -> i64 {
         return if st.closed { 2 } else { 3 };
     }
     out_val = st.items[st.head];
-    st.head = core::next_idx(st.head, st.cap);
+    st.head = async_stream_core::next_idx(st.head, st.cap);
     st.len -= 1;
     return 0;
 }
