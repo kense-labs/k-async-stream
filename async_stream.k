@@ -1,0 +1,44 @@
+namespace async_stream;
+import std;
+import .internal.core;
+
+struct AsyncStream {
+    cap:    i64     = 16,
+    head:   i64     = 0,
+    tail:   i64     = 0,
+    len:    i64     = 0,
+    closed: bool    = false,
+    items:  i64[16] = [0; 16],
+}
+
+fn stream_diagnostic(rc: i64) -> const u8[:] {
+    if rc == 0 { return "ok"; }
+    if rc == 1 { return "stream full or closed"; }
+    if rc == 2 { return "end of stream"; }
+    return "stream pending";
+}
+
+fn push_item(st: AsyncStream&, val: i64) -> i64 {
+    if st.closed || st.cap < 1 || st.cap > 16 || st.len >= st.cap {
+        return 1;
+    }
+    st.items[st.tail] = val;
+    st.tail = core::next_idx(st.tail, st.cap);
+    st.len += 1;
+    return 0;
+}
+
+fn close_stream(st: AsyncStream&) {
+    st.closed = true;
+}
+
+fn next_item(st: AsyncStream&, out_val: i64&) -> i64 {
+    out_val = 0;
+    if st.len == 0 {
+        return if st.closed { 2 } else { 3 };
+    }
+    out_val = st.items[st.head];
+    st.head = core::next_idx(st.head, st.cap);
+    st.len -= 1;
+    return 0;
+}
