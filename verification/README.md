@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `3b7656b739f5e46baaa255e0d6d77e6846a92ce6`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `7a0dba9aaff3daf8a7deacabd47f76f3bfa5cfce`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为有界拉取式异步迭代流，关闭生产端后仍按 FIFO 排空全部已缓冲元素，仅当流关闭且队列为空时返回 EOF。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 12 个，为假的有 4 个。
 - 输入边界为流开/关状态与缓冲长度 0..3 的全组合，核对先排空后 EOF、开且空返回 pending 与 FIFO 顺序。

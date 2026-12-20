@@ -1,6 +1,6 @@
 # k-async-stream
 
-K0155 · 异步迭代流 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0155 · 异步迭代流 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 有界拉取式异步迭代流，关闭生产端后仍按 FIFO 排空全部已缓冲元素，仅当流关闭且队列为空时返回 EOF。
 
@@ -11,7 +11,7 @@ K0155 · 异步迭代流 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import async_stream;`：
 
 ```sh
-k add kense-labs/k-async-stream --version "^0.1.0"
+k add kense-labs/k-async-stream --version "^0.1.1"
 k lock
 k audit
 ```
