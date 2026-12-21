@@ -42,3 +42,23 @@ inline fn next_item(st: AsyncStream&, out_val: i64&) -> i64 {
     st.len -= 1;
     return 0;
 }
+
+inline fn peek_item(st: AsyncStream&, out_val: i64&) -> i64 {
+    out_val = 0;
+    if st.len == 0 {
+        return if st.closed { 2 } else { 3 };
+    }
+    out_val = st.items[(st.head) & 15];
+    return 0;
+}
+
+inline fn buffered_len(st: AsyncStream&) -> i64 { return st.len; }
+inline fn is_closed(st: AsyncStream&) -> bool { return st.closed; }
+inline fn is_eof(st: AsyncStream&) -> bool { return st.closed && st.len == 0; }
+
+inline fn reset(st: AsyncStream&) {
+    st.head = 0;
+    st.tail = 0;
+    st.len = 0;
+    st.closed = false;
+}

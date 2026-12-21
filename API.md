@@ -3,8 +3,15 @@
 建议导入名为 `async_stream`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-next_item(input, options) -> Result
-stream_diagnostic(error) -> Diagnostic
+push_item(st: AsyncStream&, val: i64) -> i64
+close_stream(st: AsyncStream&)
+next_item(st: AsyncStream&, out_val: i64&) -> i64
+peek_item(st: AsyncStream&, out_val: i64&) -> i64
+buffered_len(st: AsyncStream&) -> i64
+is_closed(st: AsyncStream&) -> bool
+is_eof(st: AsyncStream&) -> bool
+reset(st: AsyncStream&)
+stream_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

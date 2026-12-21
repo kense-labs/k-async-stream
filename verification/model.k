@@ -28,4 +28,14 @@ fn main() {
             }
         }
     }
+    var stx = async_stream::AsyncStream { cap: 4, .. };
+    var pv: i64 = 0;
+    let _ = async_stream::push_item(stx, 9);
+    let ex_ok = async_stream::buffered_len(stx) == 1 && !async_stream::is_closed(stx) && !async_stream::is_eof(stx)
+        && async_stream::peek_item(stx, pv) == 0 && pv == 9 && async_stream::buffered_len(stx) == 1;
+    async_stream::close_stream(stx);
+    let _ = async_stream::next_item(stx, pv);
+    let eof_ok = async_stream::is_closed(stx) && async_stream::is_eof(stx);
+    async_stream::reset(stx);
+    law(k, true, ex_ok && eof_ok, ex_ok && eof_ok && !async_stream::is_closed(stx) && async_stream::buffered_len(stx) == 0);
 }

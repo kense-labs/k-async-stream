@@ -32,7 +32,7 @@ Import the root module in your K source file:
 import async_stream;
 ```
 
-See [`tests/e2e.k`](tests/e2e.k) for complete runnable end-to-end examples covering normal flows, error diagnostics, and isolated replay.
+See [`tests/e2e.k`](tests/e2e.k) for complete runnable end-to-end examples covering `push_item`, `close_stream`, `next_item`, `peek_item`, `buffered_len`, `is_closed`, `is_eof`, and `reset`.
 
 ## Verification & Quality Gates
 

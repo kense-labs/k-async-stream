@@ -17,5 +17,9 @@ fn main() {
 
     // 03: push after close fails
     assert(async_stream::push_item(st, 33) == 1);
+    assert(async_stream::is_closed(st) && async_stream::is_eof(st) && async_stream::buffered_len(st) == 0);
+    async_stream::reset(st);
+    assert(!async_stream::is_closed(st) && !async_stream::is_eof(st) && async_stream::push_item(st, 44) == 0);
+    assert(async_stream::peek_item(st, v) == 0 && v == 44 && async_stream::buffered_len(st) == 1);
     print("E2E OK");
 }

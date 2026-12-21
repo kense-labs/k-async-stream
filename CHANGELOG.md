@@ -2,6 +2,11 @@
 
 All notable changes to `k-async-stream` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `peek_item`, `buffered_len`, `is_closed`, `is_eof`, and `reset` to `async_stream`.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification
