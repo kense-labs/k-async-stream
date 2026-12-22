@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `95f1a8a98fd8f08337143545f6c10e94285ecdc3`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `cc4ef8aa9a9a6e159b47fa96034414056bc69748`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为有界拉取式异步迭代流，关闭生产端后仍按 FIFO 排空全部已缓冲元素，仅当流关闭且队列为空时返回 EOF。
-- [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 12 个，为假的有 4 个。
+- [独立判据及枚举](model.k) 生成 17 个观察值，期望为真的有 13 个，为假的有 4 个。
 - 输入边界为流开/关状态与缓冲长度 0..3 的全组合，核对先排空后 EOF、开且空返回 pending 与 FIFO 顺序。
-- 契约文件 SHA-256 为 `a090294a349e67a92d679b401562432a1e4aa4bac5f5d24e6d91b7477b3c7d70`。
+- 契约文件 SHA-256 为 `95858230dd20b3dc420f790ecbe5ad5488ac9d98fad8c22b1540c8d1eee0a069`。
 
 ## 结果
 
 ```text
-states: 31 generated, 16 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=15 Evaluate=15
-VERDICT: PASS
 states: 33 generated, 17 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=16 Evaluate=16
+VERDICT: PASS
+states: 35 generated, 18 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=17 Evaluate=17
 VERDICT: PASS
 ```
 
@@ -21,7 +21,13 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `if st.len == 0` 改为 `if st.closed` 后，第 0 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `inline fn next_item(st: AsyncStream&, out_val: i64&) -> i64 {
+    out_val = 0;
+    if st.len == 0 {
+        return if st.closed { 2 } else { 3 };` 改为 `inline fn next_item(st: AsyncStream&, out_val: i64&) -> i64 {
+    out_val = 0;
+    if st.closed {
+        return if st.closed { 2 } else { 3 };` 后，第 0 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
